@@ -1,18 +1,6 @@
-
-<script context="module">
-	/** @type {import('../../../../../types').ErrorLoad} */
-	export function load({ status, error }) {
-		return {
-			props: { status, error }
-		};
-	}
-</script>
-
 <script>
-	export let status;
-	export let error;
-
-	const dev = process.env.NODE_ENV === 'development';
+	import { dev } from '$app/env';
+	import { page } from '$app/state';
 </script>
 
 <style>
@@ -38,13 +26,13 @@
 </style>
 
 <svelte:head>
-	<title>{status}</title>
+	<title>{page.status}</title>
 </svelte:head>
 
-<h1>{status}</h1>
+<h1>{page.status}</h1>
 
-<p>{error.message}</p>
+<p>{page.error?.message}</p>
 
-{#if dev && error.stack}
-	<pre>{error.stack}</pre>
+{#if dev && page.error?.stack}
+	<pre>{page.error.stack}</pre>
 {/if}

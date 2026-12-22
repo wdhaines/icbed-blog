@@ -2,11 +2,11 @@
 	import { marked } from 'marked';
 	import DOMPurify from 'isomorphic-dompurify';
 
-	export let data;
+	let { data } = $props();
 
-	$: post = data.post;
-	$: image = data.image;
-	$: sanitizedContent = DOMPurify.sanitize(marked(post.content));
+	let post = $derived(data.post);
+	let image = $derived(data.image);
+	let sanitizedContent = $derived(DOMPurify.sanitize(marked(post.content)));
 </script>
 
 <style>

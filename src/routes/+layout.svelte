@@ -1,9 +1,13 @@
 <script>
+	import { page } from '$app/state'
 	import Nav from '../components/Nav.svelte'
 	import Footer from '../components/Footer.svelte'
 	import Signup from '../components/Signup.svelte'
 
-	export let segment;
+	let { children } = $props();
+
+	// First part of the path, e.g. "about"; undefined on the home page
+	let segment = $derived(page.url.pathname.split('/')[1] || undefined);
 </script>
 
 <style>
@@ -17,7 +21,7 @@
 <main class="container">
 	<div class="row">
 		<article class="two-thirds column">
-			<slot></slot>
+			{@render children()}
 		</article>
 
 		<Signup/>

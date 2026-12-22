@@ -1,6 +1,6 @@
 <script>
-	export let data;
-	$: posts = data.posts;
+	let { data } = $props();
+	let posts = $derived(data.posts);
 </script>
 
 <svelte:head>

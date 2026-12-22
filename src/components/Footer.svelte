@@ -1,5 +1,5 @@
 <script>
-	export let segment
+	let { segment } = $props();
 </script>
 
 <style>

@@ -1,14 +1,15 @@
 <script>
 	import { post, validateEmail } from '#lib/utils.js';
 
-	let _replyto = ''
-	let name = ''
-	let subject = ''
-	let message = ''
-	let errors = []
-	let success = false
+	let _replyto = $state('')
+	let name = $state('')
+	let subject = $state('')
+	let message = $state('')
+	let errors = $state([])
+	let success = $state(false)
 
-	async function submit() {
+	async function submit(event) {
+		event.preventDefault()
 		errors = []
 		if (!validateEmail(_replyto)) {
 			errors = [...errors, 'Please enter a valid email address.']
@@ -89,6 +90,6 @@
 	{#if success}
 		<p>Thanks!</p>
 	{:else}
-  	<button on:click|preventDefault={submit} type="submit">Send Your Message</button>
+  	<button onclick={submit} type="submit">Send Your Message</button>
 	{/if}
 </form>
