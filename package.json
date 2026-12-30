@@ -24,7 +24,7 @@
   },
   "overrides": {
     "vite": "^8.4.5",
-    "minimatch": "^11.0.21",
+    "minimatch": "^11.0.31",
     "postcss": "^8.5.35",
     "qs": "^6.17.2",
     "@isaacs/brace-expansion": "^5.0.1",
